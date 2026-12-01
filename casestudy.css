@@ -1,0 +1,243 @@
+
+body {
+    background-color: #080707;
+    color: #e8dfdc;
+}
+
+.intro {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-left: 12%;
+    padding-right: 12%;
+    padding-top: 3%;
+
+}
+
+.cider-header {
+    width: 40%;
+}
+
+.cider-title {
+    font-size: 5em;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0;
+    color: #eee6e2;
+}
+
+.cider-subtitle {
+    font-size: 1.4em;
+    color: #bd7771;
+}
+
+
+.cider-metadata {
+    width: 38%;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: start;
+    padding-left: 0;
+    margin-top: 1em;
+}
+
+.metadata-labels p {
+    margin: 0 0 1em;
+    color: #a15e58;
+    font-size: 0.8em;
+    line-height: 2;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.metadata-content p,
+.metadata-content a {
+    display: block;
+    margin: 0 0 1.5em;
+    font-size: 0.8em;
+    line-height: 1.6;
+    color: #d0c4bf;
+    text-decoration: none !important;
+
+}
+
+.metadata-content a {
+    width: fit-content;
+    text-decoration: none !important;
+    color: #d17b73;
+    transition: color 0.3s ease;
+}
+
+.metadata-content a:hover {
+    color: #f1aaa2;
+    text-decoration: none !important;
+}
+
+.cider-description {
+    margin: 0 auto;
+    width: 75%;
+}
+
+.cider-essay {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #d0c5bf;
+}
+
+.cider-experience {
+    font-size: 1em;
+    line-height: 1.8;
+    color: #d17b73;
+    font-style: italic;
+}
+
+.cider-experience a {
+    color: #d17b73;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 0.3s ease;
+}
+
+.cider-experience a:hover {
+    color: #f1aaa2;
+}
+
+
+
+.cider-update {
+    font-size: 1em;
+    color: #987b75;
+}
+
+@media screen and (max-width: 1024px) {
+
+    .intro {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .cider-header {
+        width: 45%;
+    }
+
+    .cider-title {
+        font-size: 4em;
+    }
+
+    .cider-subtitle {
+        font-size: 1.2em;
+    }
+
+    .cider-metadata {
+        width: 45%;
+    }
+
+    .cider-description {
+        width: 85%;
+    }
+
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .intro {
+        flex-direction: column;
+        gap: 3em;
+        padding: 8% 8% 0;
+    }
+
+    .cider-header {
+        width: 100%;
+    }
+
+    .cider-title {
+        font-size: 4.5em;
+    }
+
+    .cider-subtitle {
+        font-size: 1.2em;
+        max-width: 25em;
+    }
+
+    .cider-metadata {
+        width: 100%;
+        grid-template-columns: 1fr 2.5fr;
+        margin-top: 1em;
+    }
+
+    .metadata-labels p {
+        font-size: 0.75em;
+    }
+
+    .metadata-content p,
+    .metadata-content a {
+        font-size: 0.8em;
+    }
+
+    .cider-description {
+        width: 84%;
+        margin-top: 5em;
+    }
+
+    .cider-essay {
+        font-size: 1em;
+        line-height: 1.8;
+    }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    .intro {
+        padding: 12% 6% 0;
+        gap: 2em;
+    }
+
+    .cider-title {
+        font-size: 16vw;
+    }
+
+    .cider-subtitle {
+        font-size: 1.1em;
+        line-height: 1.5;
+    }
+
+    .cider-metadata {
+        grid-template-columns: 0.9fr 2fr;
+        gap: 0.5em;
+    }
+
+    .metadata-labels p {
+        font-size: 0.65em;
+        letter-spacing: 0.08em;
+    }
+
+    .metadata-content p,
+    .metadata-content a {
+        font-size: 0.75em;
+        line-height: 1.6;
+    }
+
+    .cider-description {
+        width: 88%;
+        margin-top: 3.5em;
+    }
+
+    .cider-essay {
+        font-size: 0.95em;
+        line-height: 1.75;
+    }
+
+    .cider-experience {
+        font-size: 0.95em;
+    }
+
+    .cider-update {
+        font-size: 0.85em;
+        line-height: 1.7;
+    }
+
+}
