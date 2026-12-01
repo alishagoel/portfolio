@@ -23,11 +23,13 @@ img {
 
 .video-container {
     width: 100%;
+
     aspect-ratio: 16 / 9;
 }
 
 .video-container iframe {
     width: 50vw;
+    padding: 2%;
     height: 100%;
     border: none;
     display: block;
@@ -163,6 +165,10 @@ p{
 small{
 	padding-top: 1.5vmin;
 	color: #888888;
+}
+
+.bold{
+	font-weight: bold;
 }
 
 .fcolor{
