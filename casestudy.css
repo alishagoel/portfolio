@@ -1,7 +1,68 @@
 
+
 body {
     background-color: #080707;
-    color: #e8dfdc;
+    color: #d0c5bf;
+}
+
+.video-setting {
+    display: block;
+    width: 800px;
+    height: 534px;
+    margin: 0 auto;
+    padding: 2vmin 0 2vmin;
+    border: none;
+    outline: none;
+    object-fit: cover;
+}
+
+.cider-video-setting {
+    display: block;
+    width: 1080px;
+    height: 618.75px;
+    margin: 0 auto;
+    padding: 2vmin 0 2vmin;
+    border: none;
+    outline: none;
+    object-fit: cover;
+}
+
+.deaths-video-setting {
+    display: block;
+    width: 960px;
+    height: 540px;
+    margin: 0 auto;
+    padding: 2vmin 0 2vmin;
+    border: none;
+    outline: none;
+    object-fit: cover;
+}
+
+.augmented-video-setting {
+    display: block;
+    width: 222px;
+    height: 480px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 2vmin 0 2vmin;
+    border: none;
+    outline: none;
+    object-fit: contain;
+}
+
+.fade-in {
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 .intro {
@@ -9,44 +70,47 @@ body {
     flex-direction: row;
     justify-content: space-between;
     padding-left: 12%;
-    padding-right: 12%;
+    padding-right: 6%;
     padding-top: 3%;
-
+    padding-bottom: 2%;
 }
 
-.cider-header {
+.case-study-header {
     width: 40%;
 }
 
-.cider-title {
+.case-study-title {
     font-size: 5em;
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.03em;
     margin: 0;
-    color: #eee6e2;
 }
 
-.cider-subtitle {
+.case-study-subtitle {
     font-size: 1.4em;
-    color: #bd7771;
 }
 
+.case-study-caption {
+    font-size: 1em;
+    text-align: center;
+    padding-bottom: 0.7rem;
+}
 
-.cider-metadata {
+.case-study-metadata {
     width: 38%;
     display: grid;
     grid-template-columns: 1fr 3fr;
     align-items: start;
     padding-left: 0;
     margin-top: 1em;
+    margin-bottom: 1em;
 }
 
 .metadata-labels p {
     margin: 0 0 1em;
-    color: #a15e58;
     font-size: 0.8em;
-    line-height: 2;
+    line-height: 1.6;
     letter-spacing: 0.13em;
     text-transform: uppercase;
 }
@@ -56,91 +120,352 @@ body {
     display: block;
     margin: 0 0 1.5em;
     font-size: 0.8em;
-    line-height: 1.6;
-    color: #d0c4bf;
+    line-height: 1.2;
     text-decoration: none !important;
-
 }
 
 .metadata-content a {
     width: fit-content;
     text-decoration: none !important;
-    color: #d17b73;
     transition: color 0.3s ease;
 }
 
 .metadata-content a:hover {
-    color: #f1aaa2;
     text-decoration: none !important;
 }
 
-.cider-description {
+.case-study-description {
     margin: 0 auto;
     width: 75%;
+    padding-bottom: 3vw;
+}
+
+.case-study-essay {
+    font-size: 1.2em;
+    line-height: 1.8;
+}
+
+.case-study-experience {
+    font-size: 1em;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.case-study-experience a, .case-study-essay a{
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 0.3s ease;
+    font-style: italic;
+}
+
+.case-study-essay span{
+    font-weight: 600;
+}
+
+.case-study-update {
+    font-size: 1em;
+}
+
+body.cider-project {
+    background-color: #080707;
+    color: #e8dfdc;
+}
+
+/*cider project*/
+.cider-title {
+    color: #E8D0CC;
+}
+
+.cider-subtitle {
+    color: #bd7771;
+}
+
+.cider-caption {
+    color: #bd7771;
+}
+
+.cider-metadata .metadata-labels p {
+    color: #a15e58;
+}
+
+.cider-metadata .metadata-content p {
+    color: #E8D0CC;
+}
+
+.cider-metadata .metadata-content a {
+    color: #d17b73;
+}
+
+.cider-metadata .metadata-content a:hover {
+    color: #f1aaa2;
 }
 
 .cider-essay {
-    font-size: 1.1em;
-    line-height: 1.8;
     color: #d0c5bf;
 }
 
 .cider-experience {
-    font-size: 1em;
-    line-height: 1.8;
     color: #d17b73;
-    font-style: italic;
 }
 
 .cider-experience a {
     color: #d17b73;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    transition: color 0.3s ease;
 }
 
 .cider-experience a:hover {
     color: #f1aaa2;
 }
 
-
-
 .cider-update {
-    font-size: 1em;
     color: #987b75;
 }
 
-@media screen and (max-width: 1024px) {
+/*Augmented Library*/
+
+.augmented-subtitle{
+    color: #B49ACB;
+}
+
+.augmented-caption{
+    color: #B49ACB
+}
+
+.metadata-labels.augmented-metadata p {
+    color: #80658F;
+}
+
+.metadata-content.augmented-content p {
+    color: #E8E0F0;
+}
+
+.augmented-title{
+    color: #E8E0F0;
+}
+
+/*Nemesis*/
+
+.nemesis-subtitle {
+    color: #D9A0AD;
+}
+
+.nemesis-caption {
+    color: #D9A0AD;
+}
+
+.metadata-labels.nemesis-metadata p {
+    color: #986575;
+}
+
+.metadata-content.nemesis-content p {
+    color: #F0E3E7;
+}
+
+.nemesis-title {
+    color: #F0E3E7;
+}
+
+.nemesis-description h2{
+    font-size: 2em;
+    color: #D9A0AD;
+
+}
+
+/* 1000 Deaths */
+
+.deaths-subtitle {
+    color: #FFD84D;
+}
+
+.deaths-caption {
+    color: #FFD84D;
+    font-size: 1.1em;
+}
+
+.deaths-metadata .metadata-labels p {
+    color: #B89A32;
+}
+
+.deaths-metadata .metadata-content p {
+    color: #FFF4CC;
+}
+
+.deaths-metadata .metadata-content a {
+    color: #FFD84D;
+}
+
+.deaths-metadata .metadata-content a:hover {
+    color: #FFF0A3;
+}
+
+.deaths-title {
+    color: #FFF4CC;
+}
+
+.deaths-description h2 {
+    font-size: 2em;
+    color: #FFD84D;
+}
+
+.threerow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto;
+}
+
+.singleimg{
+    display: block;
+    margin: 0 auto;
+    width: 50vw;
+    max-width: 1200px;
+}
+.twoimg{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto;
+}
+.sevenimg{
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto;
+
+}
+.hands-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.hands{
+    width: 8vw;
+}
+.hands2{
+    width: 20vw;
+}
+
+.psych-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.ciderpsych{
+    width: 27vw;
+}
+.ciderpsych2{
+    width: 12vw;
+}
+
+.threerow img, .twoimg img, .sevenimg img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 1200px;
+}
+.vimeo-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding-bottom: 1rem;
+}
+
+.vimeo-video {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%;
+}
+
+.vimeo-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+@media screen and (max-width: 1040px) {
 
     .intro {
         padding-left: 7%;
         padding-right: 7%;
     }
 
-    .cider-header {
+    .case-study-header {
         width: 45%;
     }
 
-    .cider-title {
+    .case-study-title {
         font-size: 4em;
     }
 
-    .cider-subtitle {
+    .case-study-subtitle {
         font-size: 1.2em;
     }
 
-    .cider-metadata {
+    .case-study-metadata {
         width: 45%;
     }
 
-    .cider-description {
+    .case-study-description {
         width: 85%;
+    }
+    .threerow,
+    .twoimg,
+    .sevenimg {
+        width: 90%;
+        gap: 0.75rem;
+    }
+
+    .singleimg {
+        width: 65vw;
+    }
+
+    .hands {
+        width: 12vw;
+    }
+
+    .hands2 {
+        width: 28vw;
+    }
+    .cider-video-setting {
+        width: 90vw;
+        height: calc(90vw * 0.5729167);
+    }
+    .psych-container {
+        gap: 3vw;
+    }
+
+    .ciderpsych {
+        width: 35vw;
+    }
+
+    .ciderpsych2 {
+        width: 16vw;
+    }
+    .deaths-video-setting {
+        width: 90vw;
+        height: calc(90vw * 0.5625);
     }
 
 }
 
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
+
+    .video-setting {
+        width: 85vw;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        padding-bottom: 2vmin;
+    }
 
     .intro {
         flex-direction: column;
@@ -148,20 +473,20 @@ body {
         padding: 8% 8% 0;
     }
 
-    .cider-header {
+    .case-study-header {
         width: 100%;
     }
 
-    .cider-title {
+    .case-study-title {
         font-size: 4.5em;
     }
 
-    .cider-subtitle {
+    .case-study-subtitle {
         font-size: 1.2em;
         max-width: 25em;
     }
 
-    .cider-metadata {
+    .case-study-metadata {
         width: 100%;
         grid-template-columns: 1fr 2.5fr;
         margin-top: 1em;
@@ -176,36 +501,95 @@ body {
         font-size: 0.8em;
     }
 
-    .cider-description {
+    .case-study-description {
         width: 84%;
         margin-top: 5em;
     }
 
-    .cider-essay {
+    .case-study-essay {
         font-size: 1em;
         line-height: 1.8;
     }
+    .threerow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 90%;
+        gap: 0.6rem;
+    }
 
+    .twoimg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 90%;
+        gap: 0.6rem;
+    }
+
+    .sevenimg {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 90%;
+        gap: 0.5rem;
+    }
+
+    .singleimg {
+        width: 80vw;
+    }
+
+    .hands {
+        width: 16vw;
+    }
+
+    .hands2 {
+        width: 35vw;
+    }
+    .cider-video-setting {
+        width: 92vw;
+        height: calc(92vw * 0.5729167);
+        padding: 3vmin 0;
+    }
+    .psych-container {
+        gap: 4vw;
+        width: 100%;
+    }
+
+    .ciderpsych {
+        width: 52vw;
+    }
+
+    .ciderpsych2 {
+        width: 22vw;
+    }
+    .deaths-video-setting {
+        width: 92vw;
+        height: calc(92vw * 0.5625);
+        padding: 3vmin 0;
+    }
 }
 
 
+
 @media screen and (max-width: 480px) {
+
+    .video-setting {
+        width: 92vw;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        padding-bottom: 3vmin;
+    }
 
     .intro {
         padding: 12% 6% 0;
         gap: 2em;
     }
 
-    .cider-title {
+    .case-study-title {
         font-size: 16vw;
     }
 
-    .cider-subtitle {
+    .case-study-subtitle {
         font-size: 1.1em;
         line-height: 1.5;
     }
 
-    .cider-metadata {
+    .case-study-metadata {
         grid-template-columns: 0.9fr 2fr;
         gap: 0.5em;
     }
@@ -218,26 +602,75 @@ body {
     .metadata-content p,
     .metadata-content a {
         font-size: 0.75em;
-        line-height: 1.6;
+        line-height: 0.8;
     }
 
-    .cider-description {
+    .case-study-description {
         width: 88%;
         margin-top: 3.5em;
     }
 
-    .cider-essay {
+    .case-study-essay {
         font-size: 0.95em;
         line-height: 1.75;
     }
 
-    .cider-experience {
+    .case-study-experience {
         font-size: 0.95em;
     }
 
-    .cider-update {
+    .case-study-update {
         font-size: 0.85em;
         line-height: 1.7;
     }
+    .threerow {
+        grid-template-columns: 1fr;
+        width: 88%;
+        gap: 1rem;
+    }
 
+    .twoimg {
+        grid-template-columns: 1fr;
+        width: 88%;
+        gap: 1rem;
+    }
+
+    .sevenimg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 88%;
+        gap: 0.5rem;
+    }
+
+    .singleimg {
+        width: 90vw;
+    }
+
+    .hands {
+        width: 22vw;
+    }
+
+    .hands2 {
+        width: 45vw;
+    }
+    .cider-video-setting {
+        width: 94vw;
+        height: calc(94vw * 0.5729167);
+    }
+
+    .psych-container {
+        flex-direction: column;
+        gap: 3vw;
+    }
+
+    .ciderpsych {
+        width: 80vw;
+    }
+
+    .ciderpsych2 {
+        width: 50vw;
+    }
+    .deaths-video-setting {
+        width: 94vw;
+        height: calc(94vw * 0.5625);
+    }
 }

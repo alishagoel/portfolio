@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap');
+
+:root {
+    --cream: #FCFBF4;
+    --red: #C41E3A;
+    --dark: #11100e;
+    --muted: #999590;
+    --line: rgba(252, 251, 244, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--dark);
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--dark);
+    color: var(--cream);
+    font-family: "Sorts Mill Goudy", serif;
+}
+
+a {
+    color: inherit;
+}
+
+.darkroom {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto minmax(760px, 1fr);
+    gap: 12px;
+    min-height: 100svh;
+    padding: 20px 32px 14px;
+    overflow: hidden;
+    background: #11100e;
+}
+
+.room-vignette {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0, 0, 0, 0.16) 68%,
+            rgba(0, 0, 0, 0.55) 100%
+        );
+}
+
+.film-grain {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+.top-label {
+    position: relative;
+    text-align: center;
+    font-size: 0.9em;
+    letter-spacing: 0.2em;
+    font-weight: 400;
+    z-index: 5;
+    grid-row: 1;
+}
+
+.top-label p {
+    margin: 0;
+}
+
+.top-label > p:not(.top-description) {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.3em;
+}
+
+.top-description {
+    color: var(--cream);
+    font-size: 1.5em;
+    line-height: 1.4;
+}
+
+.light-table {
+    position: relative;
+    isolation: isolate;
+    grid-row: 2;
+    min-height: 760px;
+    overflow: visible;
+    background: #f8f4e7;
+    box-shadow:
+        0 0 8px rgba(255, 253, 239, 0.65),
+        0 0 22px rgba(255, 246, 218, 0.35),
+        0 0 48px rgba(255, 235, 191, 0.20),
+        0 0 85px rgba(255, 226, 175, 0.10),
+        0 22px 65px rgba(0, 0, 0, 0.55);
+    animation: table-appear 1.2s ease both;
+}
+
+.light-table::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 251, 235, 0.75);
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.85),
+        inset 0 0 8px rgba(255, 255, 255, 0.20),
+        inset 0 -2px 5px rgba(118, 91, 48, 0.10);
+}
+
+.table-light {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(255, 255, 255, 0.18) 0%,
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 249, 228, 0.08) 0%,
+            transparent 15%,
+            transparent 82%,
+            rgba(143, 107, 53, 0.09) 100%
+        );
+}
+
+.table-surface {
+    position: absolute;
+    z-index: -3;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 43%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(250, 252, 251, 0.98) 18%,
+            rgba(232, 237, 235, 0.94) 38%,
+            rgba(190, 199, 195, 0.95) 63%,
+            rgba(133, 145, 140, 0.98) 100%
+        ),
+        #aeb3b0;
+}
+
+.slide {
+    position: absolute;
+    display: block;
+    width: clamp(180px, 16vw, 340px);
+    line-height: 0;
+    text-decoration: none;
+    transform-origin: center;
+    opacity: 0;
+    animation: slide-appear 0.9s ease forwards;
+    transition: filter 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.20));
+    transition: filter 0.35s ease;
+}
+
+.slide:hover,
+.slide:focus-visible {
+    z-index: 4;
+    filter: brightness(1.025);
+}
+
+.slide:focus-visible {
+    outline: 1px solid var(--red);
+    outline-offset: 5px;
+}
+
+.slide-concerts {
+    top: 10%;
+    left: 5%;
+    transform: rotate(-7deg);
+    animation-delay: 0.1s;
+}
+
+.slide-fashion {
+    top: 8%;
+    left: 30%;
+    transform: rotate(4deg);
+    animation-delay: 0.2s;
+}
+
+.slide-film {
+    top: 15%;
+    left: 75%;
+    transform: rotate(-5deg);
+    animation-delay: 0.3s;
+}
+
+.slide-photojournalism {
+    top: 55%;
+    left: 7%;
+    transform: rotate(4deg);
+    animation-delay: 0.4s;
+}
+
+.slide-video {
+    top: 32%;
+    left: 54%;
+    transform: rotate(-4deg);
+    animation-delay: 0.5s;
+}
+
+.slide-cider {
+    top: 60%;
+    left: 32%;
+    transform: rotate(-6deg);
+    animation-delay: 0.6s;
+}
+
+.slide-nemesis {
+    top: 56%;
+    left: 77%;
+    transform: rotate(6deg);
+    animation-delay: 0.7s;
+}
+
+@keyframes table-appear {
+    from {
+        opacity: 0;
+        filter: brightness(0.7);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@keyframes slide-appear {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.slide-concerts:hover,
+.slide-concerts:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-concerts 0.5s ease-in-out;
+}
+
+.slide-fashion:hover,
+.slide-fashion:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-fashion 0.5s ease-in-out;
+}
+
+.slide-film:hover,
+.slide-film:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-film 0.5s ease-in-out;
+}
+
+.slide-photojournalism:hover,
+.slide-photojournalism:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-photojournalism 0.5s ease-in-out;
+}
+
+.slide-video:hover,
+.slide-video:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-video 0.5s ease-in-out;
+}
+
+.slide-cider:hover,
+.slide-cider:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-cider 0.5s ease-in-out;
+}
+
+.slide-nemesis:hover,
+.slide-nemesis:focus-visible {
+    animation: slide-appear 0.9s ease forwards,
+               shake-nemesis 0.5s ease-in-out;
+}
+
+@keyframes shake-concerts {
+    0%, 100% { transform: rotate(-7deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(-6deg); }
+}
+
+@keyframes shake-fashion {
+    0%, 100% { transform: rotate(4deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes shake-film {
+    0%, 100% { transform: rotate(-5deg); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(-4deg); }
+}
+
+@keyframes shake-photojournalism {
+    0%, 100% { transform: rotate(4deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes shake-video {
+    0%, 100% { transform: rotate(-4deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+@keyframes shake-cider {
+    0%, 100% { transform: rotate(-6deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(-7deg); }
+}
+
+@keyframes shake-nemesis {
+    0%, 100% { transform: rotate(6deg); }
+    25% { transform: rotate(7deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@media (max-width: 1040px) and (min-width: 601px) {
+    .darkroom {
+        grid-template-rows: auto minmax(0, 1fr);
+        padding: 18px 22px 14px;
+    }
+
+    .light-table {
+        height: 65vw;
+        min-height: 400px;
+        max-height: 600px;
+    }
+
+    .slide {
+       width: clamp(140px, 21vw, 210px);
+    }
+
+    .slide-concerts {
+        top: 12%;
+        left: 7%;
+    }
+
+    .slide-fashion {
+        top: 8%;
+        left: 35%;
+    }
+
+    .slide-film {
+        top: 12%;
+        left: 73%;
+    }
+
+    .slide-photojournalism {
+        top: 55%;
+        left: 6%;
+    }
+
+    .slide-video {
+        top: 40%;
+        left: 55%;
+    }
+
+    .slide-cider {
+        top: 61%;
+        left: 32%;
+        
+    }
+
+    .slide-nemesis {
+        top: 62%;
+        left: 73%;
+    }
+}
+
+@media (max-width: 600px) {
+    .darkroom {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 100svh;
+        padding: 14px 12px 30px;
+        overflow: visible;
+    }
+
+    .top-label {
+        flex-shrink: 0;
+        font-size: 0.8em;
+        letter-spacing: 0.18em;
+    }
+
+    .top-description {
+        font-size: 1.5em;
+    }
+    .top-label > p:not(.top-description) {
+    display: none;
+}
+
+    .light-table {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 24px 12px 36px;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .light-table::before {
+        display: none;
+    }
+
+    .table-light,
+    .table-surface {
+        display: none;
+    }
+
+    .slide {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: block;
+        align-self: center;
+        width: min(82%, 300px);
+        margin: 0 auto 28px;
+        opacity: 0;
+        transform: none;
+    }
+
+    .slide img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.32));
+    }
+
+    .slide:hover,
+    .slide:focus-visible {
+        z-index: 4;
+        filter: none;
+        animation: none;
+    }
+
+    .slide:hover img,
+    .slide:focus-visible img {
+        filter: none;
+    }
+
+    .slide-concerts,
+    .slide-fashion,
+    .slide-film,
+    .slide-photojournalism,
+    .slide-video,
+    .slide-cider,
+    .slide-nemesis {
+        align-self: center;
+        margin-right: auto;
+        margin-left: auto;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .slide {
+        opacity: 1;
+    }
+}
