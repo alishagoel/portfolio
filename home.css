@@ -452,7 +452,7 @@ a {
 }
 
 .resume-promotion {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--gray);
     font-weight: 400;
     margin: 3px 0 0;
@@ -494,7 +494,7 @@ a {
     flex-shrink: 0;
     margin: 0.25rem 0 0;
     color: var(--gray);
-    font-size: 0.6rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08rem;
     line-height: 1.8;
     text-align: right;
