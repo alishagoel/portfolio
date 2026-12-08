@@ -35,9 +35,9 @@ a {
 
 .intro {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 1.2fr 1.2fr;
     align-items: center;
-    gap: 9%;
+    gap: 3%;
     min-height: calc(100svh - 4rem);
     padding-top: 6rem;
     padding-bottom: 8rem;
@@ -46,10 +46,10 @@ a {
 .intro-image {
     position: relative;
     width: 100%;
-    max-width: min(34vw, 28rem);
+    max-width: min(42vw, 46rem);
 }
 
-.intro-image img {
+.intro-image video {
     display: block;
     width: 100%;
 }
@@ -628,15 +628,8 @@ a {
         width: 90%;
     }
 
-    .intro {
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 6%;
-        padding-top: 4.4rem;
-        padding-bottom: 5.6rem;
-    }
-
     .intro-content h1 {
-        font-size: clamp(3rem, 7vw, 4.4rem);
+        font-size: clamp(2.5rem, 6vw, 4rem);
         letter-spacing: -0.2rem;
     }
 
@@ -662,6 +655,19 @@ a {
 
     .resume-bullets {
         font-size: 0.8rem;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+        padding-top: 2.8rem;
+        padding-bottom: 5rem;
+    }
+
+    .intro-image {
+        width: 90%;
+        max-width: min(90vw, 36rem);
+        margin: 0 auto;
     }
 }
 
